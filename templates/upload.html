@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>Cargar Datos</h1>
+    <p>Hola, <strong>{{ name }}</strong>. Por favor ingresa tus datos.</p>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="manual_data">Ingresar datos manualmente (Formato CSV):</label>
+            <textarea id="manual_data" name="manual_data" rows="6"
+                placeholder="col1,col2,col3&#10;1.0,2.5,3.0&#10;..."></textarea>
+        </div>
+
+        <div style="margin-bottom: 1.5rem; text-align: center; color: #6b7280;">- O -</div>
+
+        <div class="form-group">
+            <label for="file_data">Subir archivo CSV:</label>
+            <input type="file" id="file_data" name="file_data" accept=".csv">
+        </div>
+
+        <button type="submit" class="btn">Siguiente</button>
+    </form>
+</div>
+{% endblock %}

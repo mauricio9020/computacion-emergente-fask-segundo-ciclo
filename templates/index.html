@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>Bienvenido</h1>
+    <p>Por favor ingresa tu nombre para continuar.</p>
+
+    <form action="{{ url_for('index') }}" method="POST">
+        <div class="form-group">
+            <label for="username">Nombre:</label>
+            <input type="text" id="username" name="username" placeholder="Tu nombre..." required>
+        </div>
+        <button type="submit" class="btn">Comenzar</button>
+    </form>
+</div>
+{% endblock %}

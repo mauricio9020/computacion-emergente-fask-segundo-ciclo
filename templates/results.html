@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 800px;">
+    <h1>Resultados del Análisis</h1>
+
+    <div style="margin: 2rem 0; padding: 1rem; background-color: #f0fdf4; border-radius: 8px; color: #15803d;">
+        <h3 style="margin-top: 0;">Resultado:</h3>
+        <p style="color: #166534; font-size: 1.1rem; margin-bottom: 0;">{{ result }}</p>
+    </div>
+
+    {% if plot_url %}
+    <div class="plot-container">
+        <h3>Visualización:</h3>
+        <img src="{{ plot_url }}" alt="Gráfico del modelo">
+    </div>
+    {% endif %}
+
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('upload') }}" class="btn">Analizar nuevos datos</a>
+    </div>
+</div>
+{% endblock %}

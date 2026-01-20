@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>Seleccionar Modelo</h1>
+    <p>Datos cargados correctamente. ¿Qué análisis deseas realizar?</p>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('analyze') }}" method="POST">
+        <div class="choice-container">
+            <label class="choice-card" onclick="selectCard(this)">
+                <input type="radio" name="model_type" value="kmeans" checked onchange="toggleOptions()">
+                <h3>K-Means</h3>
+                <p>Agrupamiento</p>
+            </label>
+            <label class="choice-card" onclick="selectCard(this)">
+                <input type="radio" name="model_type" value="decision_tree" onchange="toggleOptions()">
+                <h3>Árbol de Decisión</h3>
+                <p>Clasificación</p>
+            </label>
+            <label class="choice-card" onclick="selectCard(this)">
+                <input type="radio" name="model_type" value="regression" onchange="toggleOptions()">
+                <h3>Regresión</h3>
+                <p>Predicción Simple</p>
+            </label>
+        </div>
+
+        <div id="kmeans-options" class="form-group" style="margin-top: 1.5rem;">
+            <label for="k_clusters">Número de Clusters (K):</label>
+            <input type="number" id="k_clusters" name="k_clusters" value="3" min="2" max="10">
+        </div>
+
+        <div id="tree-options" class="form-group" style="margin-top: 1.5rem; display: none;">
+            <label for="target_col">Columna Objetivo (Target):</label>
+            <select id="target_col" name="target_col">
+                <option value="">-- Seleccionar Automáticamente (Última) --</option>
+                {% if columns %}
+                {% for col in columns %}
+                <option value="{{ col }}">{{ col }}</option>
+                {% endfor %}
+                {% endif %}
+            </select>
+        </div>
+
+        <div id="regression-options" class="form-group" style="margin-top: 1.5rem; display: none;">
+            <label for="x_col">Variable Independiente (X - Predictor):</label>
+            <select id="x_col" name="x_col" style="margin-bottom: 1rem;">
+                {% if columns %}
+                {% for col in columns %}
+                <option value="{{ col }}">{{ col }}</option>
+                {% endfor %}
+                {% endif %}
+            </select>
+
+            <label for="y_col">Variable Dependiente (Y - Objetivo):</label>
+            <select id="y_col" name="y_col">
+                {% if columns %}
+                {% for col in columns %}
+                <option value="{{ col }}">{{ col }}</option>
+                {% endfor %}
+                {% endif %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn" style="margin-top: 1.5rem;">Analizar</button>
+    </form>
+</div>
+
+<script>
+    function selectCard(element) {
+        document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
+        element.classList.add('selected');
+        const radio = element.querySelector('input[type="radio"]');
+        radio.checked = true;
+        toggleOptions();
+    }
+
+    function toggleOptions() {
+        const type = document.querySelector('input[name="model_type"]:checked').value;
+        const kOptions = document.getElementById('kmeans-options');
+        const treeOptions = document.getElementById('tree-options');
+        const regOptions = document.getElementById('regression-options');
+
+        kOptions.style.display = 'none';
+        treeOptions.style.display = 'none';
+        regOptions.style.display = 'none';
+
+        if (type === 'kmeans') {
+            kOptions.style.display = 'block';
+        } else if (type === 'decision_tree') {
+            treeOptions.style.display = 'block';
+        } else if (type === 'regression') {
+            regOptions.style.display = 'block';
+        }
+    }
+
+    // Initialize selection visual
+    document.addEventListener('DOMContentLoaded', () => {
+        const checked = document.querySelector('input[name="model_type"]:checked');
+        if (checked) {
+            checked.parentElement.classList.add('selected');
+            toggleOptions();
+        }
+    });
+</script>
+{% endblock %}
